@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 public class JuegoSueloController : MonoBehaviour
 {
     [Header("Interfaz")]
-    [SerializeField] TextMeshProUGUI textoVidas;
+    [SerializeField] GameObject[] corazones;
     [SerializeField] TextMeshProUGUI textoPuntuacion;
     [SerializeField] TextMeshProUGUI puntuacionFinal;
     [SerializeField] GameObject pantallaGameOver;
@@ -29,6 +29,7 @@ public class JuegoSueloController : MonoBehaviour
     private int puntuacion = 0;
 
     private Coroutine corrutinaGeneracion;
+
     public bool juegoActivo = false;
 
     public static JuegoSueloController instanciaJuego;
@@ -48,17 +49,12 @@ public class JuegoSueloController : MonoBehaviour
     void Start()
     {
         vidas = vidasIniciales;
-
         ActualizarVidas();
 
         if (pantallaGameOver != null)
         {
             pantallaGameOver.SetActive(false);
         }
-    }
-
-    void Update()
-    {
     }
 
     public void IniciarJuego()
@@ -72,9 +68,7 @@ public class JuegoSueloController : MonoBehaviour
             ActualizarPuntuacion();
 
             if (pantallaGameOver != null)
-            {
                 pantallaGameOver.SetActive(false);
-            }
 
             juegoActivo = true;
             corrutinaGeneracion = StartCoroutine(GenerarObjetos());
@@ -123,25 +117,24 @@ public class JuegoSueloController : MonoBehaviour
             GameOver();
         }
     }
-    // Sumar puntos al disparar a un enemigo
+
+    // Sumar puntos
     public void SumarPuntos()
     {
         if (!juegoActivo)
             return;
 
         puntuacion++;
-
         ActualizarPuntuacion();
     }
 
-    // Restar puntos al disparar a un amigo
+    // Restar puntos
     public void RestarPuntos()
     {
         if (!juegoActivo)
             return;
 
         puntuacion--;
-
         ActualizarPuntuacion();
     }
 
@@ -153,21 +146,26 @@ public class JuegoSueloController : MonoBehaviour
         }
     }
 
-    // Actualizar el texto de vidas
+    // Actualizar los corazones visualmente
     private void ActualizarVidas()
     {
-        if (textoVidas != null)
+        for (int i = 0; i < corazones.Length; i++)
         {
-            textoVidas.text = "Vidas: " + vidas;
+            if (corazones[i] != null)
+            {
+                corazones[i].SetActive(i < vidas);
+            }
         }
     }
-
-
 
     // Terminar la partida
     private void GameOver()
     {
-        puntuacionFinal.text = "Puntuacion final:" + puntuacion;
+        if (puntuacionFinal != null)
+        {
+            puntuacionFinal.text = "Puntuacion final: " + puntuacion;
+        }
+
         juegoActivo = false;
 
         if (pantallaGameOver != null)
@@ -190,13 +188,14 @@ public class JuegoSueloController : MonoBehaviour
 
         efecto.SetActive(true);
 
-        ParticleSystem sistema =
-            efecto.GetComponentInChildren<ParticleSystem>(true);
+        ParticleSystem[] sistemas =
+            efecto.GetComponentsInChildren<ParticleSystem>(true);
 
-        if (sistema != null)
+        foreach (ParticleSystem sistema in sistemas)
         {
             sistema.Play(true);
         }
+
         Destroy(efecto, 3f);
     }
 
@@ -214,67 +213,52 @@ public class JuegoSueloController : MonoBehaviour
 
         efecto.SetActive(true);
 
-        ParticleSystem sistema =
-            efecto.GetComponentInChildren<ParticleSystem>(true);
+        ParticleSystem[] sistemas =
+            efecto.GetComponentsInChildren<ParticleSystem>(true);
 
-        if (sistema != null)
+        foreach (ParticleSystem sistema in sistemas)
         {
             sistema.Play(true);
         }
+
         Destroy(efecto, 3f);
     }
+
+    // Reiniciar partida
     public void VolverAJugar()
     {
-        // Detener la generación anterior si sigue activa
         if (corrutinaGeneracion != null)
         {
             StopCoroutine(corrutinaGeneracion);
             corrutinaGeneracion = null;
         }
 
-        // Restaurar vidas y puntuación
-        vidas = vidasIniciales;
+        vidas = 3;
         puntuacion = 0;
 
         ActualizarVidas();
         ActualizarPuntuacion();
 
-        // Ocultar pantalla Game Over
         if (pantallaGameOver != null)
-        {
             pantallaGameOver.SetActive(false);
-        }
 
-        // Eliminar objetos anteriores
         foreach (Transform hijo in transform)
         {
             Destroy(hijo.gameObject);
         }
 
-        // Reactivar el juego
         juegoActivo = true;
-
-        // Iniciar una única corrutina
         corrutinaGeneracion = StartCoroutine(GenerarObjetos());
     }
 
     public void VolverAlInicio()
     {
         juegoActivo = false;
-
-        // Cargar la escena inicial
         SceneManager.LoadScene("MenuPrincipalPlano");
     }
+
     public void Jugar()
     {
-        // Cargar la escena de juego
         SceneManager.LoadScene("DeteccionPlano");
-    }
-    public void depurar(string msg)
-    {
-        if (textoVidas != null)
-        {
-            textoVidas.text = msg;
-        }
     }
 }
