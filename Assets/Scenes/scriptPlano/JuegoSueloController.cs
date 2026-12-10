@@ -11,6 +11,7 @@ public class JuegoSueloController : MonoBehaviour
     [SerializeField] TextMeshProUGUI textoPuntuacion;
     [SerializeField] TextMeshProUGUI puntuacionFinal;
     [SerializeField] GameObject pantallaGameOver;
+    [SerializeField] GameObject panelComoJugar;
 
     [Header("Prefabs")]
     [SerializeField] GameObject prefabEnemigo;
@@ -261,4 +262,32 @@ public class JuegoSueloController : MonoBehaviour
     {
         SceneManager.LoadScene("DeteccionPlano");
     }
+
+
+    // Abrir el panel de instrucciones
+    public void MostrarPanelComoJugar()
+    {
+        if (panelComoJugar != null)
+        {
+            panelComoJugar.SetActive(true);
+        }
+    }
+
+    // Cerrar el panel de instrucciones
+    public void CerrarPanelComoJugar()
+    {
+        if (panelComoJugar != null)
+        {
+            panelComoJugar.SetActive(false);
+        }
+    }
+
+    // Salir del juego
+    public void SalirJuego()
+    {
+        Application.Quit();
+
+        Debug.Log("Saliendo del juego...");
+    }
+
 }
