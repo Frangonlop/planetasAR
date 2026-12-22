@@ -11,15 +11,18 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Juego.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/MenuPrincipalPlano.unity
     guid: 34e119aafe5725c468fe5b3435f28b56
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/DeteccionPlano.unity
     guid: 1cb5730b9f6d64845ad23d50bd465c70
   - enabled: 0
     path: Assets/Scenes/TestARFoundation.unity
     guid: e19724116cc98de4cb1ea33f6c298ead
+  - enabled: 1
+    path: Assets/Scenes/testReconocimientoCara.unity
+    guid: fbd4e7444d25c1f4e8c72630c2f9d040
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 335288f36bead694fb01430be20aec9e, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
